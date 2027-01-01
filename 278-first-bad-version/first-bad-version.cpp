@@ -1,29 +1,19 @@
 // The API isBadVersion is defined for you.
 // bool isBadVersion(int version);
 
-/* The isBadVersion API is defined for you.
-      bool isBadVersion(int version);
-*/
-
 class Solution {
 public:
     int firstBadVersion(int n) {
-
-        long long left = 1;
-        long long right = n;
-
-        while (left < right) {
-
-            long long mid = left + (right - left) / 2;
-
-            if (isBadVersion(mid)) {
-                right = mid; // first bad could be mid
-            }
-            else {
-                left = mid + 1;
-            }
+        int l=1, r=n, m, ans;
+        while(l<=r){
+            m=l+((r-l)>>1);
+            bool bad=isBadVersion(m);
+            if (bad) {
+                ans=m;
+                r=m-1;
+            } 
+            else l=m+1;
         }
-
-        return left;
+        return ans;
     }
 };
